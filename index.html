@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Change Agent 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0a0a0a; color: #fff; font-family: 'Noto Sans KR', sans-serif; }
+
+    /* NAV */
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 48px; border-bottom: 1px solid #1e1e1e; position: sticky; top: 0; background: #0a0a0a; z-index: 10; }
+    .logo { font-family: 'Space Grotesk', sans-serif; font-size: 14px; letter-spacing: 0.15em; font-weight: 700; }
+    .logo span { color: #4fa3ff; }
+    .nav-links { display: flex; gap: 32px; font-size: 13px; }
+    .nav-links a { color: #aaa; text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+
+    /* HERO */
+    .hero { padding: 100px 48px 80px; border-bottom: 1px solid #1e1e1e; }
+    .hero h1 { font-size: 64px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 28px; }
+    .hero p { font-size: 17px; color: #888; line-height: 1.9; max-width: 480px; }
+    .hero-btn { display: inline-block; margin-top: 36px; padding: 13px 30px; border: 1px solid #333; border-radius: 6px; font-size: 13px; color: #ccc; cursor: pointer; letter-spacing: 0.05em; background: transparent; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+    .hero-btn:hover { border-color: #4fa3ff; color: #4fa3ff; }
+
+    /* CA 2026 SECTION */
+    .ca-section { padding: 80px 48px; border-bottom: 1px solid #1e1e1e; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .section-label { font-size: 12px; letter-spacing: 0.2em; color: #4fa3ff; margin-bottom: 20px; font-family: 'Space Grotesk', sans-serif; }
+    .ca-section h2 { font-size: 30px; font-weight: 900; line-height: 1.4; margin-bottom: 20px; }
+    .ca-section p { font-size: 14px; color: #888; line-height: 1.9; margin-bottom: 10px; }
+    .stats { display: flex; flex-direction: column; gap: 16px; }
+    .stat-card { background: #111; border: 1px solid #1e1e1e; border-radius: 12px; padding: 28px 32px; }
+    .stat-card .num { font-family: 'Space Grotesk', sans-serif; font-size: 52px; font-weight: 700; margin-bottom: 4px; }
+    .stat-card .lbl { font-size: 13px; color: #555; letter-spacing: 0.05em; }
+    .blue { color: #4fa3ff; }
+    .purple { color: #a78bfa; }
+    .green { color: #34d399; }
+
+    /* ROLES */
+    .roles { padding: 80px 48px; border-bottom: 1px solid #1e1e1e; }
+    .roles h2 { font-size: 24px; font-weight: 700; margin-bottom: 36px; }
+    .roles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .role-card { background: #111; border: 1px solid #1e1e1e; border-radius: 12px; padding: 28px 24px; transition: border-color 0.2s; }
+    .role-card:hover { border-color: #333; }
+    .role-icon { width: 40px; height: 40px; background: #1a2a3a; border-radius: 10px; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; }
+    .role-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+    .role-card p { font-size: 13px; color: #666; line-height: 1.8; }
+
+    /* WHAT WE DO */
+    .whatwedo { padding: 80px 48px; border-bottom: 1px solid #1e1e1e; }
+    .whatwedo h2 { font-size: 24px; font-weight: 700; margin-bottom: 36px; }
+    .steps { display: flex; flex-direction: column; gap: 0; }
+    .step { display: flex; align-items: flex-start; gap: 24px; padding: 28px 0; border-bottom: 1px solid #1a1a1a; }
+    .step:last-child { border-bottom: none; }
+    .step-num { font-family: 'Space Grotesk', sans-serif; font-size: 13px; color: #333; min-width: 32px; margin-top: 2px; }
+    .step h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .step p { font-size: 13px; color: #666; line-height: 1.8; }
+
+    /* MEMBERS */
+    .members { padding: 80px 48px; border-bottom: 1px solid #1e1e1e; }
+    .members h2 { font-size: 24px; font-weight: 700; margin-bottom: 36px; }
+    .member-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .member-card { background: #111; border: 1px solid #1e1e1e; border-radius: 10px; padding: 20px 16px; text-align: center; }
+    .avatar { width: 44px; height: 44px; border-radius: 50%; background: #1a2a3a; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #4fa3ff; font-family: 'Space Grotesk', sans-serif; }
+    .member-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .member-card p { font-size: 11px; color: #555; }
+
+    /* FOOTER */
+    footer { padding: 36px 48px; display: flex; justify-content: space-between; align-items: center; }
+    footer p { font-size: 12px; color: #333; }
+
+    @media (max-width: 768px) {
+      nav { padding: 18px 20px; }
+      .nav-links { gap: 16px; font-size: 12px; }
+      .hero { padding: 60px 20px; }
+      .hero h1 { font-size: 36px; }
+      .ca-section { padding: 48px 20px; grid-template-columns: 1fr; gap: 32px; }
+      .roles { padding: 48px 20px; }
+      .roles-grid { grid-template-columns: 1fr; }
+      .whatwedo, .members { padding: 48px 20px; }
+      .member-grid { grid-template-columns: repeat(2, 1fr); }
+      footer { padding: 24px 20px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">CHANGE <span>AGENT</span> 2026</div>
+    <div class="nav-links">
+      <a href="#ca2026">CA 2026</a>
+      <a href="#roles">Our Roles</a>
+      <a href="#whatwedo">What We Do</a>
+      <a href="#members">Members</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>Change Agent</h1>
+    <p>조직의 지속 가능한 성장을 위해<br>변화를 주도하고 구성원의 참여를<br>이끌어내는 촉진자</p>
+    <a href="#ca2026" class="hero-btn">더 알아보기 →</a>
+  </section>
+
+  <section class="ca-section" id="ca2026">
+    <div>
+      <div class="section-label">CA 2026</div>
+      <h2>일상 속 관찰과 실행으로<br>변화를 만들어갑니다.</h2>
+      <p>변화는 거창하거나 대단한 것이 아닙니다.</p>
+      <p>CA는 일상 속에서 발견되는 사소한 불편을 포착하고, 구성원과 함께 작은 변화를 실험하며 조직 문화를 개선해 나갑니다.</p>
+    </div>
+    <div class="stats">
+      <div class="stat-card">
+        <div class="num blue">7</div>
+        <div class="lbl">참여 본부</div>
+      </div>
+      <div class="stat-card">
+        <div class="num purple">30</div>
+        <div class="lbl">Change Agents</div>
+      </div>
+      <div class="stat-card">
+        <div class="num green">12</div>
+        <div class="lbl">진행 프로젝트</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="roles" id="roles">
+    <div class="section-label">OUR ROLES</div>
+    <h2>우리가 하는 역할</h2>
+    <div class="roles-grid">
+      <div class="role-card">
+        <div class="role-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4fa3ff" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+        </div>
+        <h3>관찰자</h3>
+        <p>조직 내 불편과 개선 기회를 일상 속에서 포착합니다.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 00-8 0v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <h3>촉진자</h3>
+        <p>구성원의 자발적 참여와 협업을 이끌어냅니다.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+        </div>
+        <h3>실행자</h3>
+        <p>아이디어를 구체적인 실험과 행동으로 전환합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="whatwedo" id="whatwedo">
+    <div class="section-label">WHAT WE DO</div>
+    <h2>어떻게 변화를 만드나요?</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div>
+          <h3>문제 발굴</h3>
+          <p>구성원 인터뷰, 현장 관찰, 설문 등을 통해 조직 내 불편 사항과 개선 기회를 발굴합니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div>
+          <h3>실험 설계</h3>
+          <p>작은 단위의 실험을 설계하고 빠르게 검증합니다. 실패를 두려워하지 않습니다.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div>
+          <h3>확산 & 정착</h3>
+          <p>효과가 검증된 변화를 조직 전체에 확산하고 문화로 정착시킵니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="members" id="members">
+    <div class="section-label">MEMBERS</div>
+    <h2>Change Agent 멤버</h2>
+    <div class="member-grid">
+      <div class="member-card"><div class="avatar">김O</div><h4>김OO</h4><p>전략본부</p></div>
+      <div class="member-card"><div class="avatar" style="background:#1a1a2e;color:#a78bfa">이O</div><h4>이OO</h4><p>인사본부</p></div>
+      <div class="member-card"><div class="avatar" style="background:#0d2a1a;color:#34d399">박O</div><h4>박OO</h4><p>기술본부</p></div>
+      <div class="member-card"><div class="avatar" style="background:#2a1a1a;color:#f87171">최O</div><h4>최OO</h4><p>마케팅본부</p></div>
+      <div class="member-card"><div class="avatar" style="background:#1a2a1a;color:#fbbf24">정O</div><h4>정OO</h4><p>운영본부</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Change Agent. All rights reserved.</p>
+    <p>culture-innovation.github.io/change-agent</p>
+  </footer>
+
+</body>
+</html>
